@@ -91,6 +91,8 @@ button.link {
 .card-head .sub { color: var(--muted); text-align: right; }
 .thumb { display: block; padding: 0 12px; }
 .thumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: #0c0c0e; }
+.video { padding: 0 12px; }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: 8px; background: #0c0c0e; }
 .callout { margin: 0; color: var(--muted); font-weight: 500; }
 .desc { margin: 0; color: var(--text); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
@@ -122,7 +124,7 @@ button.link {
 // image: replace with a path/URL to your screenshot. url: where the image links.
 // playUrl: where the Play button links (defaults to url). playLabel: optional button text (defaults to "Play").
 const projects = [
-  { title: "Bumpr", sub: "Itch.io", url: "https://glynn20.itch.io/bumpr", image: "images/BumprGameplay.gif", playUrl: "https://glynn20.itch.io/bumpr",
+  { title: "Bumpr", sub: "Itch.io", url: "https://glynn20.itch.io/bumpr", image: "images/BumprGameplay.gif", playUrl: "https://glynn20.itch.io/bumpr", video: "Lu6zlq7A2Nw",
     callout: "Mouse-Only precision platformer.",
     desc: "Answers the question of “What if I turned Scary Maze into a brutally difficult 2D platformer?” Players navigate progressively harder linear levels. Levels consist of obstacles that test cursor control, precision, speed, and timing. Leans in on difficulty and replayability, with rankings awarded based on completion time. The cursor-exclusive input method serves as the hook. Almost all skill-based platformers rely on D-pad controls.",
     tags: ["Unity2D", "C#"],
@@ -147,6 +149,7 @@ document.getElementById("projects").innerHTML = projects.map(p => `
     <a class="thumb" href="${p.url}" target="_blank" rel="noopener" aria-label="Open ${esc(p.title)}">
       <img src="${p.image || placeholder(esc(p.title))}" alt="${esc(p.title)} gameplay screenshot" loading="lazy">
     </a>
+     ${p.video ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${p.video}" title="${esc(p.title)} video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : ""}
     <p class="callout">${esc(p.callout)}</p>
     <p class="desc">${esc(p.desc)}</p>
     <ul class="tags">${p.tags.map(t => `<li class="tag-${tagClass[t.toLowerCase()] || "default"}">${esc(t)}</li>`).join("")}</ul>
